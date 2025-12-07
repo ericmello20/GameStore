@@ -2,6 +2,8 @@ package br.cefetrj.service;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.cefetrj.model.Usuario;
@@ -11,6 +13,7 @@ import br.cefetrj.repository.UsuarioRepository;
 public class UsuarioService {
     protected UsuarioRepository repository;
 
+    @Autowired
     public UsuarioService(UsuarioRepository repository) {
         this.repository = repository;
     }
@@ -34,6 +37,10 @@ public class UsuarioService {
     public List<Usuario> findAll() {
 
         return repository.findAll();
+    }
+
+    public Optional<Usuario> findByEmail(String email) {
+        return repository.findByEmail(email);
     }
 
 }

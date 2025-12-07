@@ -12,6 +12,7 @@ public class UsuarioTOInput implements Serializable {
     private String email;
     private String senha;
     private LocalDate dataNascimento;
+    private String papel;
 
     public String getEmail() {
         return email;
@@ -60,6 +61,15 @@ public class UsuarioTOInput implements Serializable {
         usuario.setEmail(email);
         usuario.setDataNascimento(dataNascimento);
         usuario.setSenha(senha);
+        usuario.setPapel(papel);
         return usuario;
+    }
+
+    public String getPapel() {
+        return papel;
+    }
+
+    public void setPapel(String papel) {
+        this.papel = papel;
     }
 }

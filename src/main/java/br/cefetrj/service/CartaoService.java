@@ -3,6 +3,7 @@ package br.cefetrj.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.cefetrj.model.Cartao;
@@ -13,6 +14,7 @@ import br.cefetrj.repository.CartaoRepository;
 public class CartaoService {
     protected CartaoRepository repository;
 
+    @Autowired
     public CartaoService(CartaoRepository repository) {
         this.repository = repository;
     }

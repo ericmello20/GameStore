@@ -13,12 +13,14 @@ public class UsuarioTOOutput implements Serializable {
     private LocalDate dataNascimento;
     private List<CartaoTOOutput> cartoes;
     private Integer idBiblioteca;
+    private String papel;
 
     public UsuarioTOOutput(Usuario u) {
         this.id = u.getId();
         this.nome = u.getNome();
         this.email = u.getEmail();
         this.dataNascimento = u.getDataNascimento();
+        this.papel = u.getPapel();
 
         if (u.getCartoes() != null) {
             this.cartoes = u.getCartoes().stream()
@@ -77,6 +79,14 @@ public class UsuarioTOOutput implements Serializable {
 
     public void setIdBiblioteca(Integer idBiblioteca) {
         this.idBiblioteca = idBiblioteca;
+    }
+
+    public String getPapel() {
+        return papel;
+    }
+
+    public void setPapel(String papel) {
+        this.papel = papel;
     }
 
 }

@@ -12,6 +12,7 @@ public class CartaoTOInput {
     private LocalDate validade;
     private String cpfTitular;
     private UsuarioTOInput usuario;
+    
 
     public String getBandeira() {
         return bandeira;

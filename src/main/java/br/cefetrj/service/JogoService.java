@@ -3,6 +3,7 @@ package br.cefetrj.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.cefetrj.model.Jogo;
@@ -12,6 +13,7 @@ import br.cefetrj.repository.JogoRepository;
 public class JogoService {
     protected JogoRepository repository;
 
+    @Autowired
     public JogoService(JogoRepository repository) {
         this.repository = repository;
     }

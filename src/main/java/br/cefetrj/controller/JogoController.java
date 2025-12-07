@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import br.cefetrj.model.Jogo;
@@ -28,6 +29,7 @@ public class JogoController {
 
     @PostMapping
     @ApiOperation(value = "Salvar registro", notes = "Salva um novo jogo no banco de dados")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<JogoTOOutput> save(@RequestBody JogoTOInput input) {
         Jogo jogo = input.build();
         Jogo created = jogoService.save(jogo);
@@ -36,6 +38,7 @@ public class JogoController {
 
     @GetMapping("/{id}")
     @ApiOperation(value = "Pesquisar por ID", notes = "Retorna o jogo de acordo com o ID repassado")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<JogoTOOutput> findById(@PathVariable("id") Integer id) {
         return jogoService.findById(id)
                 .map(jogo -> ResponseEntity.ok(new JogoTOOutput(jogo)))
@@ -44,6 +47,7 @@ public class JogoController {
 
     @GetMapping
     @ApiOperation(value = "Listar todos", notes = "Retorna todos os jogos")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<List<JogoTOOutput>> findAll() {
         List<JogoTOOutput> jogos = jogoService.findAll()
                 .stream()
@@ -54,6 +58,7 @@ public class JogoController {
 
     @DeleteMapping("/{id}")
     @ApiOperation(value = "Deletar por ID", notes = "Remove o jogo de acordo com o ID repassado")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteById(@PathVariable("id") Integer id) {
         jogoService.delete(id);
         return ResponseEntity.noContent().build();
@@ -61,6 +66,7 @@ public class JogoController {
 
     @PutMapping("/{id}")
     @ApiOperation(value = "Atualizar registro", notes = "Atualiza o jogo de acordo com o ID repassado")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<JogoTOOutput> update(
             @PathVariable("id") Integer id,
             @RequestBody JogoTOInput input) {

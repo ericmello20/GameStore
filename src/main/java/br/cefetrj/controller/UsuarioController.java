@@ -87,4 +87,16 @@ public class UsuarioController {
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+    @GetMapping(value = "/pegaPorEmail")
+    @ApiOperation(value = "Pesquisar por ID", notes = "Retorna o registro de acordo com o ID repassado")
+    public ResponseEntity<UsuarioTOOutput> findByEmail(
+            @RequestParam(required = false) String email
+
+    ) {
+
+        return usuarioService.findByEmail(email)
+                .map(u -> ResponseEntity.ok(new UsuarioTOOutput(u)))
+                .orElse(ResponseEntity.notFound().build());
+    }
 }

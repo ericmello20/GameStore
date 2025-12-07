@@ -12,13 +12,15 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 
 @Entity
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Usuario extends Entidade {
     @jakarta.persistence.Column(nullable = false)
     private String nome;
     private String email;
     private String senha;
     private LocalDate dataNascimento;
+    private String papel;
+    private boolean ativo;
 
     @OneToMany(mappedBy = "criador", cascade = CascadeType.ALL, orphanRemoval = true)
 
@@ -99,4 +101,21 @@ public class Usuario extends Entidade {
     public void setBiblioteca(Biblioteca biblioteca) {
         this.biblioteca = biblioteca;
     }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public String getPapel() {
+        return papel;
+    }
+
+    public void setPapel(String papel) {
+        this.papel = papel;
+    }
+
 }

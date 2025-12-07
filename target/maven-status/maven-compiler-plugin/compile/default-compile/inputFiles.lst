@@ -1,15 +1,9 @@
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\common\ConnectionFactory.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\config\CorsConfig.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\controller\CartaoController.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\controller\DlcController.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\controller\JogoController.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\controller\UsuarioController.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\CorsConfig.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\BibliotecaDAO.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\CartaoDAO.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\DlcDAO.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\GenericDAO.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\JogoDAO.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\dao\UsuarioDAO.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\GameApplication.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\model\Biblioteca.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\model\Carrinho.java
@@ -23,9 +17,14 @@ C:\projeto game store\GameStore\src\main\java\br\cefetrj\repository\CartaoReposi
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\repository\DlcRepository.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\repository\JogoRepository.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\repository\UsuarioRepository.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\security\configuration\CustomJwtAuthConverter.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\security\configuration\SecurityConfig.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\security\controller\GoogleAuthController.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\security\utils\AuthUtils.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\service\CartaoService.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\service\DlcService.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\service\JogoService.java
+C:\projeto game store\GameStore\src\main\java\br\cefetrj\service\UsuarioDetailsServiceImpl.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\service\UsuarioService.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\to\input\CartaoTOInput.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\to\input\DlcTOInput.java
@@ -37,5 +36,3 @@ C:\projeto game store\GameStore\src\main\java\br\cefetrj\to\output\DlcTOOutput.j
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\to\output\JogoTOOutput.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\to\output\UsuarioTOOutput.java
 C:\projeto game store\GameStore\src\main\java\br\cefetrj\utils\DateUtils.java
-C:\projeto game store\GameStore\src\main\java\br\cefetrj\utils\HibernateUtil.java
-C:\projeto game store\GameStore\src\main\java\startup\StartupListener.java

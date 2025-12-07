@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import br.cefetrj.model.Cartao;
@@ -28,6 +29,7 @@ public class CartaoController {
 
     @PostMapping
     @ApiOperation(value = "Salvar registro", notes = "Salva um novo cartão no banco de dados")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<CartaoTOOutput> save(@RequestBody CartaoTOInput input) {
         Cartao cartao = input.build();
         Cartao created = cartaoService.save(cartao);
@@ -36,6 +38,7 @@ public class CartaoController {
 
     @GetMapping("/{id}")
     @ApiOperation(value = "Pesquisar por ID", notes = "Retorna o cartão de acordo com o ID repassado")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<CartaoTOOutput> findById(@PathVariable("id") Integer id) {
         return cartaoService.findById(id)
                 .map(cartao -> ResponseEntity.ok(new CartaoTOOutput(cartao)))
@@ -44,6 +47,7 @@ public class CartaoController {
 
     @GetMapping
     @ApiOperation(value = "Listar todos", notes = "Retorna todos os cartões")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<List<CartaoTOOutput>> findAll() {
         List<CartaoTOOutput> cartoes = cartaoService.findAll()
                 .stream()
@@ -54,6 +58,7 @@ public class CartaoController {
 
     @DeleteMapping("/{id}")
     @ApiOperation(value = "Deletar por ID", notes = "Remove o cartão de acordo com o ID repassado")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<Void> deleteById(@PathVariable("id") Integer id) {
         cartaoService.delete(id);
         return ResponseEntity.noContent().build();
@@ -61,6 +66,7 @@ public class CartaoController {
 
     @PutMapping("/{id}")
     @ApiOperation(value = "Atualizar registro", notes = "Atualiza o cartão de acordo com o ID repassado")
+    @PreAuthorize("hasAnyRole('NORMAL', 'ADMIN')")
     public ResponseEntity<CartaoTOOutput> update(
             @PathVariable("id") Integer id,
             @RequestBody CartaoTOInput input) {
